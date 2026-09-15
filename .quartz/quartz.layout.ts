@@ -1,71 +1,32 @@
 import { PageLayout, SharedLayout } from "./quartz/cfg"
 import * as Component from "./quartz/components"
-import { QuartzComponent, QuartzComponentProps } from "./quartz/components/types"
-import EmbassyHeader from "./components/EmbassyHeader"
 import EmbassyFooter from "./components/EmbassyFooter"
-
-const notIndex = (page: QuartzComponentProps) => page.fileData.slug !== "index"
-
-function hideOnIndex(component: QuartzComponent) {
-  return Component.ConditionalRender({
-    component,
-    condition: notIndex,
-  })
-}
+import EmbassyNav from "./components/EmbassyNav"
 
 export const sharedPageComponents: SharedLayout = {
   head: Component.Head(),
-  header: [EmbassyHeader()],
+  header: [EmbassyNav()],
   afterBody: [],
   footer: EmbassyFooter(),
 }
 
 export const defaultContentPageLayout: PageLayout = {
   beforeBody: [
-    hideOnIndex(Component.Breadcrumbs()),
-    hideOnIndex(Component.ArticleTitle()),
-    hideOnIndex(Component.ContentMeta()),
-    hideOnIndex(Component.TagList()),
+    Component.Breadcrumbs(),
+    Component.ArticleTitle(),
+    Component.ContentMeta(),
+    Component.TagList(),
   ],
-  left: [
-    hideOnIndex(Component.PageTitle()),
-    hideOnIndex(Component.MobileOnly(Component.Spacer())),
-    hideOnIndex(
-      Component.Flex({
-        components: [
-          {
-            Component: Component.Search(),
-            grow: true,
-          },
-          { Component: Component.Darkmode() },
-          { Component: Component.ReaderMode() },
-        ],
-      }),
-    ),
-    hideOnIndex(Component.Explorer()),
-  ],
+  left: [Component.DesktopOnly(Component.Explorer())],
   right: [
-    hideOnIndex(Component.Graph()),
-    hideOnIndex(Component.DesktopOnly(Component.TableOfContents())),
-    hideOnIndex(Component.Backlinks()),
+    Component.Graph(),
+    Component.DesktopOnly(Component.TableOfContents()),
+    Component.Backlinks(),
   ],
 }
 
 export const defaultListPageLayout: PageLayout = {
   beforeBody: [Component.Breadcrumbs(), Component.ArticleTitle(), Component.ContentMeta()],
-  left: [
-    Component.PageTitle(),
-    Component.MobileOnly(Component.Spacer()),
-    Component.Flex({
-      components: [
-        {
-          Component: Component.Search(),
-          grow: true,
-        },
-        { Component: Component.Darkmode() },
-      ],
-    }),
-    Component.Explorer(),
-  ],
+  left: [Component.DesktopOnly(Component.Explorer())],
   right: [],
 }

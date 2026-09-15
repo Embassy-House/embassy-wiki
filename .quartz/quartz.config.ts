@@ -1,6 +1,5 @@
 import { QuartzConfig } from "./quartz/cfg"
 import * as Plugin from "./quartz/plugins"
-import EmbassyPageBody from "./components/EmbassyPageBody"
 
 /**
  * Meridian-Quartz Configuration
@@ -75,36 +74,37 @@ const config: QuartzConfig = {
     ],
     defaultDateType: "created",
     theme: {
-      fontOrigin: "googleFonts",
+      // Fontshare families loaded via custom.scss (not Google Fonts)
+      fontOrigin: "local",
       cdnCaching: true,
       typography: {
-        title: "Libre Caslon Display",
-        header: "Libre Caslon Display",
-        body: "Archivo",
-        code: "IBM Plex Mono",
+        title: "system-ui",
+        header: "system-ui",
+        body: "system-ui",
+        code: "JetBrains Mono",
       },
       colors: {
         lightMode: {
           light: "#F7F2EA",
-          lightgray: "rgba(36,10,30,0.16)",
-          gray: "rgba(36,10,30,0.55)",
-          darkgray: "rgba(36,10,30,0.78)",
-          dark: "#240A1E",
-          secondary: "#7C33E0",
-          tertiary: "#FF4FA3",
-          highlight: "rgba(124,51,224,0.08)",
-          textHighlight: "rgba(124,51,224,0.15)",
+          lightgray: "#A3A3CC",
+          gray: "#5C5C99",
+          darkgray: "#292966",
+          dark: "#292966",
+          secondary: "#5C5C99",
+          tertiary: "#A3A3CC",
+          highlight: "rgba(41,41,102,0.08)",
+          textHighlight: "rgba(163,163,204,0.45)",
         },
         darkMode: {
           light: "#F7F2EA",
-          lightgray: "rgba(36,10,30,0.16)",
-          gray: "rgba(36,10,30,0.55)",
-          darkgray: "rgba(36,10,30,0.78)",
-          dark: "#240A1E",
-          secondary: "#7C33E0",
-          tertiary: "#FF4FA3",
-          highlight: "rgba(124,51,224,0.08)",
-          textHighlight: "rgba(124,51,224,0.15)",
+          lightgray: "#A3A3CC",
+          gray: "#5C5C99",
+          darkgray: "#292966",
+          dark: "#292966",
+          secondary: "#5C5C99",
+          tertiary: "#A3A3CC",
+          highlight: "rgba(41,41,102,0.08)",
+          textHighlight: "rgba(163,163,204,0.45)",
         },
       },
     },
@@ -128,7 +128,7 @@ const config: QuartzConfig = {
     emitters: [
       Plugin.AliasRedirects(),
       Plugin.ComponentResources(),
-      Plugin.ContentPage({ pageBody: EmbassyPageBody() }),
+      Plugin.ContentPage(),
       Plugin.FolderPage(),
       Plugin.TagPage(),
       Plugin.ContentIndex({ enableSiteMap: true, enableRSS: true }),

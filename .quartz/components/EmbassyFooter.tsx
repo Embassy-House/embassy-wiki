@@ -14,7 +14,15 @@ const EmbassyFooter: QuartzComponent = ({ fileData }: QuartzComponentProps) => {
 
   return (
     <footer class="embassy-footer">
-      <div class="embassy-footer__dots" aria-hidden="true"></div>
+      <img
+        class="embassy-footer__drawing"
+        src={drawingSrc}
+        alt=""
+        aria-hidden="true"
+        width={640}
+        height={720}
+        loading="lazy"
+      />
       <div class="embassy-footer__grid">
         <div class="embassy-footer__brand">
           <div class="embassy-footer__wordmark">The Embassy</div>
@@ -34,15 +42,6 @@ const EmbassyFooter: QuartzComponent = ({ fileData }: QuartzComponentProps) => {
           ))}
         </div>
       </div>
-      <img
-        class="embassy-footer__drawing"
-        src={drawingSrc}
-        alt=""
-        aria-hidden="true"
-        width={640}
-        height={720}
-        loading="lazy"
-      />
     </footer>
   )
 }

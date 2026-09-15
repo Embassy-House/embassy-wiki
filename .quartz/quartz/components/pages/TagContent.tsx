@@ -58,7 +58,7 @@ export default ((opts?: Partial<TagContentOptions>) => {
             <p>{content}</p>
           </article>
           <p>{i18n(cfg.locale).pages.tagContent.totalTags({ count: tags.length })}</p>
-          <div>
+          <div class="tag-index">
             {tags.map((tag) => {
               const pages = tagItemMap.get(tag)!
               const listProps = {
@@ -78,7 +78,7 @@ export default ((opts?: Partial<TagContentOptions>) => {
               const href = resolveRelative(fileData.slug!, tagListingPage)
 
               return (
-                <div>
+                <div class="tag-index__group">
                   <h2>
                     <a class="internal tag-link" href={href}>
                       {tag}

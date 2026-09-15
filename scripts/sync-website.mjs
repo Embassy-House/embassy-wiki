@@ -13,6 +13,7 @@ const staticFiles = [
   "static/og-image.png",
   "static/embassy-banner.png",
   "static/embassy-house-drawing.png",
+  "static/embassy-tour-2022-2023.mp4",
   "static/contentIndex.json",
   "static/fonts/catchy-mager.woff2",
 ]

@@ -50,6 +50,16 @@ export default (() => {
             )}
           </>
         )}
+        {cfg.theme.fontOrigin === "local" && (
+          <>
+            <link rel="preconnect" href="https://api.fontshare.com" crossOrigin="anonymous" />
+            <link rel="preconnect" href="https://cdn.fontshare.com" crossOrigin="anonymous" />
+            <link
+              rel="stylesheet"
+              href="https://api.fontshare.com/v2/css?f[]=jet-brains-mono@400,700&display=swap"
+            />
+          </>
+        )}
         <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossOrigin="anonymous" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
