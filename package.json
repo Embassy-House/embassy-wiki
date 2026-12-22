@@ -11,7 +11,7 @@
     "build": "cd .quartz && npm run build",
     "build:website": "QUARTZ_BASE_URL=embassy.community npm run build",
     "sync:website": "node scripts/sync-website.mjs",
-    "build:website:sync": "npm run build:website && npm run sync:website",
+    "build:website:sync": "node scripts/sync-website.mjs",
     "serve": "cd .quartz && npm run serve",
     "quartz": "cd .quartz && tsx ./quartz/bootstrap-cli.mjs"
   }
